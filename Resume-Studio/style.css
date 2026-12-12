@@ -1,0 +1,428 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #e9edf3;
+  color: #172337;
+  font-family: Arial, sans-serif;
+}
+
+.toolbar {
+  background: #fff;
+  padding: 20px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-bottom: 1px solid #d5dde8;
+}
+
+.toolbar strong {
+  font-size: 21px;
+}
+
+.toolbar span {
+  display: block;
+  font-size: 12px;
+  color: #64748b;
+  margin-top: 5px;
+}
+
+nav {
+  display: flex;
+  gap: 8px;
+}
+
+button,
+select {
+  font: inherit;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  background: white;
+  padding: 10px 13px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #eff4fc;
+}
+
+.primary {
+  background: #234582;
+  color: white;
+}
+
+.primary:hover {
+  background: #15366f;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+main {
+  display: grid;
+  grid-template-columns: 360px minmax(0, 1fr);
+  align-items: start;
+}
+
+aside {
+  padding: 28px;
+  background: #f8fafc;
+}
+
+h1 {
+  font-size: 26px;
+  margin: 0 0 12px;
+}
+
+aside p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #526177;
+}
+
+.options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+}
+
+.hint {
+  border-left: 3px solid #9cafca;
+  padding-left: 10px;
+}
+
+label.field {
+  display: block;
+  margin: 20px 0;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 0.02em;
+}
+
+input,
+textarea {
+  display: block;
+  width: 100%;
+  margin-top: 7px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 10px;
+  font: 13px/1.5 Arial;
+  color: #1c2a41;
+  background: white;
+}
+
+textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.section-editor {
+  border-top: 1px solid #dce2ec;
+  margin-top: 20px;
+}
+
+.section-editor .field {
+  margin: 14px 0;
+}
+
+.section-editor button {
+  font-size: 11px;
+  padding: 6px 10px;
+  color: #824141;
+}
+
+.preview {
+  padding: 28px;
+  overflow: auto;
+}
+
+.preview-label {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #66768c;
+  margin-bottom: 16px;
+}
+
+#resume {
+  width: 210mm;
+  min-height: 297mm;
+  background: white;
+  padding: 15mm 18.5mm;
+  box-shadow: 0 10px 40px #253b5520;
+  color: #000;
+  font:
+    10pt/1.37 Arial,
+    sans-serif;
+  overflow-wrap: anywhere;
+}
+
+#resume h1 {
+  text-align: center;
+  font-size: 22pt;
+  margin: 0;
+  font-weight: 700;
+  color: #000;
+}
+
+#resume .tagline {
+  text-align: center;
+  color: #223e80;
+  font-weight: bold;
+  font-size: 10pt;
+}
+
+#resume .contact {
+  text-align: center;
+  font-size: 9pt;
+}
+
+#resume .links {
+  color: #223e80;
+}
+
+#resume h2 {
+  font-size: 10.5pt;
+  color: #223e80;
+  border-bottom: 1px solid #000;
+  margin: 11pt 0 3pt;
+  line-height: 1.25;
+}
+
+#resume p {
+  margin: 0;
+}
+
+#resume .bullet {
+  padding-left: 19pt;
+  position: relative;
+}
+
+#resume .bullet:before {
+  content: "•";
+  position: absolute;
+  left: 0;
+}
+
+#resume .spacer {
+  height: 6pt;
+}
+
+#status {
+  color: #234582;
+}
+
+@media screen {
+  body {
+    height: 100vh;
+    height: 100dvh;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    overflow: hidden;
+  }
+  main {
+    min-height: 0;
+    grid-template-rows: minmax(0, 1fr);
+    align-items: stretch;
+  }
+  main > aside,
+  main > .preview {
+    min-width: 0;
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+}
+
+@media screen and (max-width: 1000px) {
+  main {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+  }
+
+  aside {
+    max-width: 800px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 14px;
+  }
+
+  .toolbar {
+    flex-wrap: wrap;
+    padding: 8px 12px;
+    gap: 6px;
+  }
+
+  nav {
+    font-size: 12px;
+    gap: 4px;
+  }
+  nav button {
+    padding: 6px;
+  }
+
+  .preview {
+    padding: 16px;
+  }
+}
+
+@media print {
+  body {
+    background: white;
+  }
+
+  .toolbar,
+  aside,
+  .preview-label {
+    display: none;
+  }
+
+  main {
+    display: block;
+  }
+
+  .preview {
+    padding: 0;
+    overflow: visible;
+  }
+
+  #resume {
+    box-shadow: none;
+    width: auto;
+    min-height: 0;
+    padding: 0;
+  }
+
+  #resume h2 {
+    break-after: avoid;
+  }
+
+  #resume p {
+    orphans: 2;
+    widows: 2;
+  }
+
+  @page {
+    size: A4;
+    margin: 15mm 18.5mm;
+  }
+}
+
+/* Job comparison stays outside the printable resume. */
+#ats {
+  background: white;
+  border: 1px solid #cedaea;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 24px;
+  font-size: 13px;
+}
+#ats h2,
+#ats .actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 14px;
+}
+#ats h2 {
+  font-size: 18px;
+}
+#ats small {
+  font-size: 11px;
+  color: #50647b;
+}
+#ats .actions {
+  margin: 10px 0;
+}
+#ats summary {
+  cursor: pointer;
+  color: #234582;
+  font-weight: bold;
+  margin-top: 14px;
+}
+#score {
+  line-height: 1.5;
+  color: #334965;
+}
+#score strong {
+  font-size: 26px;
+  color: #234582;
+  margin-right: 8px;
+}
+#meter {
+  width: 100%;
+  accent-color: #117767;
+}
+#terms h3 {
+  font-size: 12px;
+  margin: 14px 0 5px;
+}
+#terms button {
+  font-size: 12px;
+  padding: 5px 7px;
+  margin: 2px;
+  border: 0;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+#terms .missing {
+  background: #fff1db;
+  color: #853c08;
+}
+#terms .found {
+  background: #dff5ec;
+  color: #135945;
+}
+#terms .ignored {
+  background: #edf1f5;
+  color: #526177;
+  text-decoration: line-through;
+}
+#resume mark {
+  color: inherit;
+  background: transparent;
+}
+@media screen {
+  .preview-label {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+  #legend:not([hidden]) {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    font: 12px Arial;
+    letter-spacing: 0;
+    color: #253550;
+  }
+  #legend span,
+  #toggleChanges {
+    padding: 6px 9px;
+    border-radius: 5px;
+  }
+  .new-key,
+  #resume:not(.hide-changes) mark {
+    background: #ffe897;
+  }
+  .move-key,
+  #resume:not(.hide-changes) .moved {
+    background: #e0efff;
+    box-shadow: inset 3px 0 #4984c1;
+  }
+  #resume:not(.hide-changes) .moved {
+    box-shadow: -4px 0 #4984c1;
+  }
+  #resume:not(.hide-changes) .shortened {
+    text-decoration: underline #d49800 2px;
+  }
+}

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Resume Studio</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="toolbar">
+      <div>
+        <strong>Resume Studio</strong>
+        <span>Local resume editor</span>
+      </div>
+      <nav>
+        <button id="save">Save editable copy</button>
+        <button id="word">Download Word</button>
+        <button id="pdf" class="primary">Download PDF</button>
+      </nav>
+    </header>
+    <main>
+      <aside>
+        <section id="ats">
+          <h2>ATS match <small>Keyword estimate</small></h2>
+          <label for="jd">Job description</label>
+          <textarea
+            id="jd"
+            rows="5"
+            placeholder="Paste the job description here…"
+            autocomplete="off"
+          ></textarea>
+          <label
+            style="display: flex; align-items: center; gap: 8px; margin: 12px 0"
+          >
+            <input
+              style="width: auto; margin: 0"
+              type="checkbox"
+              id="auto"
+              checked
+            />Tailor, review and apply fixes on paste</label
+          >
+          <div class="actions">
+            <button id="tailor">Tailor now</button
+            ><button id="undo" disabled>Undo tailoring</button>
+          </div>
+          <div id="changes" role="status"></div>
+          <div class="actions">
+            <button id="check" class="primary">Check ATS score</button
+            ><button id="clearJD">Clear</button>
+          </div>
+          <div id="score" role="status"></div>
+          <progress id="meter" max="100" hidden></progress>
+          <button
+            id="review"
+            style="
+              width: 100%;
+              margin: 10px 0;
+              color: #234582;
+              font-weight: bold;
+            "
+          >
+            Review resume
+          </button>
+          <dialog
+            id="report"
+            aria-labelledby="reviewTitle"
+            style="
+              width: min(540px, 94vw);
+              max-height: 85dvh;
+              overflow: auto;
+              border: 1px solid #cad4e0;
+              border-radius: 16px;
+              padding: 22px;
+              color: #172337;
+              line-height: 1.5;
+            "
+          >
+            <form method="dialog" style="float: right">
+              <button>Close</button>
+            </form>
+            <h2 id="reviewTitle">Resume review</h2>
+            <div id="findings"></div>
+            <small
+              >Offline estimate adapted from Shubham Londhe’s resume-review
+              rubric. Checks the editor content and PDF length. Hiring systems
+              may score differently.</small
+            >
+          </dialog>
+          <div id="terms"></div>
+          <details>
+            <summary>Review keywords &amp; scoring</summary>
+            <p>
+              Each distinct keyword counts once. The percentage is the share
+              found in your resume. This checks wording, not experience level,
+              eligibility or an employer’s actual ATS rating.
+            </p>
+            <label for="custom"
+              >Add skills or phrases, separated by commas</label
+            >
+            <input id="custom" placeholder="e.g. system design, fintech" />
+            <p>
+              Click any term to exclude or restore it. Only add skills you can
+              demonstrate.
+            </p>
+          </details>
+        </section>
+        <h1>Edit resume</h1>
+        <p>
+          Edit the text below. The layout stays ready to download. Everything
+          runs locally in your browser.
+        </p>
+        <div class="options">
+          <label
+            >Font size
+            <select id="fontSize">
+              <option>9</option>
+              <option>9.5</option>
+              <option selected>10</option>
+              <option>10.5</option>
+              <option>11</option>
+              <option>12</option>
+            </select>
+          </label>
+          <button id="reset">Reset text</button>
+        </div>
+        <p class="hint">
+          Use **bold text** for emphasis. Start a line with “- ” for a bullet.
+          Blank lines add space. Long resumes continue onto another page in
+          downloads.
+        </p>
+        <form id="editor"></form>
+        <button id="add">+ Add section</button>
+        <p id="status" role="status" aria-live="polite"></p>
+      </aside>
+      <section class="preview">
+        <div class="preview-label">
+          LIVE PREVIEW · A4
+          <div id="legend" hidden>
+            <span class="new-key">Edited text</span
+            ><span class="move-key">Moved lines</span>
+            <button type="button" id="toggleChanges" aria-pressed="true">
+              Hide highlights
+            </button>
+          </div>
+        </div>
+        <article id="resume"></article>
+      </section>
+    </main>
+    <script id="initial-data" type="application/json">
+      null
+    </script>
+    <script src="lib/pdf-lib.js"></script>
+    <script src="lib/docx.js"></script>
+    <script src="highlights.js"></script>
+    <script src="app.js"></script>
+    <script src="ats.js"></script>
+  </body>
+</html>
